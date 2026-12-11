@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Digital Portfolio — Đỗ Gia Hân (26040552)</title>
+  <meta name="description" content="Hồ sơ học tập số môn Nhập môn Công nghệ số của Đỗ Gia Hân (MSSV: 26040552): Quản lý dữ liệu Windows, Đánh giá nguồn khoa học, Prompt Engineering, Hợp tác trực tuyến, AI tạo sinh và Liêm chính học thuật." />
+
+  <!-- Google Fonts: Y2K Editorial / Chic Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@0,500;0,600;0,700;1,600&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS v3 CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            y2kPeach: '#F2DFD7',
+            y2kWhite: '#FEF9FF',
+            y2kLavender: '#D4C1EC',
+            y2kPeriwinkle: '#9F9FED',
+            y2kIris: '#736CED',
+            y2kDeep: '#241B54',
+            y2kInk: '#1D1836',
+            y2kMuted: '#4E476E',
+          },
+          fontFamily: {
+            y2kDisplay: ['"Chakra Petch"', 'sans-serif'],
+            y2kSerif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            mono: ['"Space Mono"', 'monospace'],
+          },
+          boxShadow: {
+            y2kSoft: '0 10px 28px -8px rgba(115, 108, 237, 0.16), 0 4px 12px -4px rgba(36, 27, 84, 0.08)',
+            y2kGlow: '0 18px 38px -10px rgba(115, 108, 237, 0.34), 0 0 0 2px rgba(159, 159, 237, 0.55)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen flex flex-col bg-y2kWhite text-y2kInk y2k-grid-bg">
+
+  <!-- Top Y2K Status Bar -->
+  <div class="bg-y2kDeep text-y2kWhite text-xs py-1.5 px-4 border-b border-y2kPeriwinkle/30 no-print">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2 font-y2k-code">
+      <span class="flex items-center gap-2">
+        <span class="inline-block w-2 h-2 rounded-full bg-y2kPeach animate-pulse"></span>
+        <span>Y2K ARCHIVE // ĐỖ GIA HÂN — MSSV: 26040552</span>
+      </span>
+      <div class="flex items-center gap-4">
+        <span class="hidden sm:inline text-y2kLavender/90">NHẬP MÔN CÔNG NGHỆ SỐ · ULIS - VNU</span>
+        <a
+          href="https://lms.vnu.edu.vn/learn/lop-hoc/chi-tiet/2e957abb-32e8-44d8-8ed4-a3a3678cc49f"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="underline decoration-y2kPeriwinkle hover:text-y2kPeach transition-colors"
+        >
+          LMS VNU Classroom ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Navigation Header -->
+  <header class="sticky top-0 z-40 y2k-glass border-b border-y2kLavender/80 no-print">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <button
+          type="button"
+          onclick="navigateTo('intro')"
+          class="text-left group flex items-center gap-3 focus:outline-none cursor-pointer"
+        >
+          <span class="w-9 h-9 rounded-xl bg-y2kIris text-y2kWhite font-y2k-heading font-bold flex items-center justify-center shadow-sm group-hover:bg-y2kDeep transition-colors">
+            GH
+          </span>
+          <div>
+            <span class="block font-y2k-heading font-bold text-base sm:text-lg text-y2kDeep tracking-tight">
+              DIGITAL PORTFOLIO
+            </span>
+            <span class="block text-[11px] font-y2k-code text-y2kMuted">
+              26040552 · NLP &amp; DIGITAL CRAFT
+            </span>
+          </div>
+        </button>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-2" aria-label="Điều hướng chính">
+          <button
+            id="nav-intro"
+            type="button"
+            onclick="navigateTo('intro')"
+            class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all"
+          >
+            1. Trang Giới thiệu
+          </button>
+          <button
+            id="nav-projects"
+            type="button"
+            onclick="navigateTo('projects')"
+            class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all"
+          >
+            2. Trang Dự án
+          </button>
+          <button
+            id="nav-summary"
+            type="button"
+            onclick="navigateTo('summary')"
+            class="nav-btn px-4 py-2 rounded-xl text-sm font-semibold transition-all"
+          >
+            3. Trang Tổng kết
+          </button>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-label="Mở menu"
+          onclick="toggleMobileMenu()"
+          class="md:hidden p-2 rounded-xl border border-y2kLavender bg-y2kPeach/40 text-y2kDeep hover:bg-y2kLavender/50 transition-colors"
+        >
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Mobile Dropdown -->
+      <div id="mobile-menu" class="hidden md:hidden pb-4 pt-2 border-t border-y2kLavender/70 space-y-1.5">
+        <button
+          type="button"
+          onclick="navigateTo('intro'); toggleMobileMenu(false);"
+          class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-y2kWhite border border-y2kLavender text-y2kDeep"
+        >
+          1. Trang Giới thiệu (Trang chủ)
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('projects'); toggleMobileMenu(false);"
+          class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-y2kWhite border border-y2kLavender text-y2kDeep"
+        >
+          2. Trang Dự án (Bài 1 – Bài 6)
+        </button>
+        <button
+          type="button"
+          onclick="navigateTo('summary'); toggleMobileMenu(false);"
+          class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold bg-y2kWhite border border-y2kLavender text-y2kDeep"
+        >
+          3. Trang Tổng kết
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Container -->
+  <main class="flex-1 min-w-0 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 overflow-x-hidden">
+
+    <!-- =========================================================
+         1. TRANG GIỚI THIỆU
+         ========================================================= -->
+    <section id="view-intro" class="page-view space-y-10">
+      <!-- Hero Card -->
+      <div class="y2k-reveal relative overflow-hidden rounded-3xl border-2 border-y2kLavender bg-gradient-to-br from-y2kWhite via-y2kPeach/40 to-y2kLavender/40 p-6 sm:p-10 shadow-y2kSoft">
+        <div class="flex flex-wrap items-center gap-2.5 mb-4">
+          <span class="y2k-chrome-badge px-3.5 py-1 rounded-full text-xs font-y2k-code font-bold text-y2kDeep">
+            TRANG CHỦ · GIỚI THIỆU
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-y2k-code bg-y2kDeep text-y2kWhite">
+            Đỗ Gia Hân · MSSV: 26040552
+          </span>
+          <span class="px-3.5 py-1 rounded-full text-xs font-y2k-code bg-y2kWhite/85 border border-y2kLavender text-y2kDeep">
+            6 Modules · 38+ Minh chứng thực tế
+          </span>
+        </div>
+
+        <h1 class="font-y2k-heading text-3xl sm:text-5xl font-bold text-y2kDeep leading-tight">
+          Hành trình Năng lực Số, Ngôn ngữ học &amp; <span class="font-y2k-accent italic font-semibold text-y2kIris">AI có Trách nhiệm</span>
+        </h1>
+
+        <p class="mt-4 text-base sm:text-lg text-y2kMuted max-w-3xl leading-relaxed">
+          Hồ sơ học tập số hệ thống hóa toàn bộ 6 bài thực hành (từ <strong>1.4_BT1</strong> đến <strong>6.4_BT4</strong>) và báo cáo tổng hợp mở rộng trên không gian <strong>LMS VNU</strong> — nối liền từ kỷ luật quản lý tệp tin trên Windows, thẩm định nguồn khoa học, thiết kế prompt học thuật, điều phối nhóm trực tuyến, sáng tạo đa phương tiện với AI tạo sinh đến liêm chính học thuật.
+        </p>
+
+        <!-- Quick Stats Bar -->
+        <div class="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="rounded-2xl bg-y2kWhite/85 border border-y2kLavender px-4 py-3">
+            <div class="text-xl sm:text-2xl font-y2k-heading font-bold text-y2kIris">06</div>
+            <div class="text-xs font-y2k-code text-y2kMuted">Bài thực hành chuẩn</div>
+          </div>
+          <div class="rounded-2xl bg-y2kWhite/85 border border-y2kLavender px-4 py-3">
+            <div class="text-xl sm:text-2xl font-y2k-heading font-bold text-y2kIris">10</div>
+            <div class="text-xs font-y2k-code text-y2kMuted">Nguồn học thuật NLP/LLM</div>
+          </div>
+          <div class="rounded-2xl bg-y2kWhite/85 border border-y2kLavender px-4 py-3">
+            <div class="text-xl sm:text-2xl font-y2k-heading font-bold text-y2kIris">C-A-R-E-S</div>
+            <div class="text-xs font-y2k-code text-y2kMuted">Khung Prompt học thuật</div>
+          </div>
+          <div class="rounded-2xl bg-y2kWhite/85 border border-y2kLavender px-4 py-3">
+            <div class="text-xl sm:text-2xl font-y2k-heading font-bold text-y2kIris">~70% / 30%</div>
+            <div class="text-xs font-y2k-code text-y2kMuted">Tự chủ / AI hỗ trợ</div>
+          </div>
+        </div>
+
+        <div class="mt-6 flex flex-wrap items-center gap-3">
+          <button
+            type="button"
+            onclick="navigateTo('projects')"
+            class="px-5 py-3 rounded-2xl bg-y2kIris hover:bg-y2kDeep text-y2kWhite font-y2k-heading font-semibold text-sm sm:text-base shadow-md transition-all cursor-pointer"
+          >
+            Khám phá 6 Bài Dự án →
+          </button>
+          <button
+            type="button"
+            onclick="navigateTo('summary')"
+            class="px-5 py-3 rounded-2xl bg-y2kWhite hover:bg-y2kPeach/60 text-y2kDeep border border-y2kPeriwinkle font-y2k-heading font-semibold text-sm sm:text-base transition-all cursor-pointer"
+          >
+            Xem Trang Tổng kết
+          </button>
+          <a
+            href="https://lms.vnu.edu.vn/learn/lop-hoc/chi-tiet/2e957abb-32e8-44d8-8ed4-a3a3678cc49f"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="px-4 py-3 rounded-2xl bg-y2kLavender/40 hover:bg-y2kLavender/70 text-y2kDeep font-y2k-code text-xs sm:text-sm font-bold transition-all"
+          >
+            Liên kết lớp học LMS VNU ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- 3 Core Intro Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="y2k-reveal rounded-2xl border border-y2kLavender bg-y2kWhite p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kIris uppercase tracking-wider mb-2">
+            01 · Giới thiệu bản thân
+          </div>
+          <h2 class="font-y2k-heading text-xl font-bold text-y2kDeep mb-3">
+            Đỗ Gia Hân (MSSV: 26040552)
+          </h2>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Sinh viên Trường Đại học Ngoại ngữ – ĐHQGHN (<strong>ULIS – VNU</strong>), quan tâm đến lĩnh vực <strong>Ngôn ngữ học / Ngôn ngữ học Máy tính (NLP/LLMs)</strong>, công nghệ số và sáng tạo nội dung học thuật; gắn kết quá trình thực hành với không gian học tập trên <strong>LMS VNU</strong>.
+          </p>
+        </article>
+
+        <article class="y2k-reveal rounded-2xl border border-y2kLavender bg-y2kWhite p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kIris uppercase tracking-wider mb-2">
+            02 · Mục tiêu &amp; Định hướng
+          </div>
+          <h2 class="font-y2k-heading text-xl font-bold text-y2kDeep mb-3">
+            Chuỗi năng lực số &amp; AI có kiểm soát
+          </h2>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Làm chủ chuỗi năng lực số từ tổ chức dữ liệu, thẩm định nguồn khoa học, thiết kế prompt học thuật có chiều sâu, điều phối làm việc nhóm trực tuyến đến sáng tạo nội dung đa phương tiện và giữ vững đạo đức/liêm chính học thuật để giải quyết các bài toán như định kiến giới, an toàn LLMs và truyền thông tri thức chính xác.
+          </p>
+        </article>
+
+        <article class="y2k-reveal rounded-2xl border border-y2kLavender bg-y2kWhite p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kIris uppercase tracking-wider mb-2">
+            03 · Mục tiêu của Portfolio
+          </div>
+          <h2 class="font-y2k-heading text-xl font-bold text-y2kDeep mb-3">
+            Minh bạch quy trình &amp; phản tư sâu
+          </h2>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Hệ thống hóa toàn bộ quá trình học tập thành hồ sơ trực quan, minh bạch — không chỉ lặp lại thao tác kỹ thuật mà đặt trọng tâm vào bối cảnh hình thành năng lực, quy trình xử lý đầu ra AI, minh chứng ảnh chụp thực tế và bài học phản tư nối liền 6 bài thực hành.
+          </p>
+        </article>
+      </div>
+
+      <!-- Competency Pipeline Map (from Tổng hợp ngoài bài tập) -->
+      <div class="y2k-reveal rounded-3xl border border-y2kLavender bg-y2kWhite/95 p-6 sm:p-8 shadow-y2kSoft">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+          <div>
+            <span class="text-xs font-y2k-code font-bold text-y2kIris uppercase tracking-wider">
+              BẢN ĐỒ CHUỖI NĂNG LỰC LIÊN HOÀN
+            </span>
+            <h2 class="font-y2k-heading text-2xl font-bold text-y2kDeep mt-1">
+              Từ Thao tác Cơ bản đến Tư duy Nghiên cứu &amp; Đạo đức AI
+            </h2>
+          </div>
+          <span class="text-xs font-y2k-code px-3 py-1 rounded-full bg-y2kPeach/60 text-y2kDeep border border-y2kLavender">
+            Nhấp vào từng chặng để mở bài chi tiết
+          </span>
+        </div>
+
+        <div id="intro-pipeline-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         2. TRANG DỰ ÁN (TỔNG QUAN 6 BÀI + TRANG CON CHI TIẾT)
+         ========================================================= -->
+    <section id="view-projects" class="page-view hidden space-y-8">
+      <!-- Sub-view A: Danh sách 6 Bài Dự án -->
+      <div id="projects-overview" class="space-y-8">
+        <div class="y2k-reveal rounded-3xl border-2 border-y2kLavender bg-gradient-to-r from-y2kPeach/45 via-y2kWhite to-y2kLavender/40 p-6 sm:p-8 shadow-y2kSoft">
+          <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+            <span class="px-3.5 py-1 rounded-full text-xs font-y2k-code font-bold bg-y2kIris text-y2kWhite">
+              TRANG 2 · DỰ ÁN &amp; BÀI THỰC HÀNH (BÀI 1 → BÀI 6)
+            </span>
+            <span class="text-xs font-y2k-code text-y2kDeep bg-y2kWhite/80 px-3 py-1 rounded-full border border-y2kLavender">
+              Đầy đủ nội dung, bảng biểu, phụ lục &amp; minh chứng ảnh
+            </span>
+          </div>
+          <h1 class="font-y2k-heading text-2xl sm:text-4xl font-bold text-y2kDeep">
+            Danh sách 6 Bài Thực hành &amp; Dự án Số
+          </h1>
+          <p class="mt-2 text-sm sm:text-base text-y2kMuted max-w-3xl">
+            Mỗi trang con hiển thị nguyên vẹn toàn bộ các mục theo đúng hồ sơ bài nộp (<strong>1.4_BT1</strong> đến <strong>6.4_BT4</strong>), kèm phần mở rộng mục tiêu/bài học rút ra, minh chứng ảnh chụp màn hình thực tế và công cụ tương tác.
+          </p>
+        </div>
+
+        <!-- 6 Project Cards Grid -->
+        <div id="project-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+
+      <!-- Sub-view B: Trang con chi tiết từng bài (Bài 1 đến Bài 6) -->
+      <div id="project-detail-view" class="hidden min-w-0 space-y-6">
+        <!-- Top Bar: Back + Quick Lesson Switcher -->
+        <div class="rounded-2xl border border-y2kLavender bg-y2kWhite p-4 flex flex-wrap items-center justify-between gap-3 shadow-sm">
+          <button
+            type="button"
+            onclick="showProjectsOverview()"
+            class="px-4 py-2 rounded-xl bg-y2kPeach/60 hover:bg-y2kLavender/70 text-y2kDeep font-y2k-heading font-bold text-sm transition-colors cursor-pointer"
+          >
+            ← Quay lại danh sách 6 Bài
+          </button>
+
+          <div class="flex flex-wrap items-center gap-1.5" id="lesson-quick-switcher">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+
+        <!-- Detailed Lesson Content Container -->
+        <article id="lesson-detail-content" class="min-w-0 space-y-6">
+          <!-- Rendered by JS -->
+        </article>
+      </div>
+    </section>
+
+    <!-- =========================================================
+         3. TRANG TỔNG KẾT
+         ========================================================= -->
+    <section id="view-summary" class="page-view hidden space-y-8">
+      <div class="y2k-reveal rounded-3xl border-2 border-y2kLavender bg-gradient-to-br from-y2kLavender/35 via-y2kWhite to-y2kPeach/45 p-6 sm:p-10 shadow-y2kSoft">
+        <span class="px-3.5 py-1 rounded-full text-xs font-y2k-code font-bold bg-y2kDeep text-y2kWhite">
+          TRANG 3 · TỔNG KẾT &amp; PHẢN TƯ HÀNH TRÌNH
+        </span>
+        <h1 class="mt-4 font-y2k-heading text-3xl sm:text-4xl font-bold text-y2kDeep">
+          Tổng kết Quá trình Xây dựng Digital Portfolio
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-y2kMuted max-w-3xl leading-relaxed">
+          Nhìn xuyên suốt các bài thực hành từ <strong>1.4_BT1</strong> đến <strong>6.4_BT4</strong>, quá trình học tập công nghệ số và nghiên cứu không diễn ra rời rạc mà tạo thành một chuỗi năng lực liên hoàn: quản lý tệp và dữ liệu ngăn nắp (1.4_BT1) hỗ trợ lưu trữ, tìm kiếm và đánh giá nguồn khoa học đáng tin cậy (2.4_BT2); năng lực đặt prompt chuẩn xác (3.4_BT2) kết hợp với kỷ luật làm việc nhóm trên nền tảng đám mây (4.4_BT3) giúp triển khai ý tưởng sáng tạo đa phương tiện hiệu quả hơn (5.4_BT2); và tất cả đều được neo giữ bởi nhận thức về chính sách, đạo đức và trách nhiệm cá nhân (6.4_BT4).
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- 3.1 Trải nghiệm và cảm nhận cá nhân -->
+        <article class="y2k-reveal rounded-2xl border border-y2kLavender bg-y2kWhite p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kIris mb-2">3.1 · TRẢI NGHIỆM &amp; CẢM NHẬN CÁ NHÂN</div>
+          <h2 class="font-y2k-heading text-xl font-bold text-y2kDeep mb-3">
+            Chuỗi năng lực liên hoàn &amp; sự chủ động
+          </h2>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Các bài thực hành không rời rạc mà nối thành một chuỗi năng lực liên hoàn từ quản lý tệp tin, thẩm định nguồn, tối ưu prompt, hợp tác nhóm đến sáng tạo đa phương tiện và giữ chuẩn mực đạo đức. Điểm cốt lõi đọng lại là công nghệ và AI chỉ thực sự nâng tầm chất lượng học tập khi người học giữ vai trò chủ động: tự làm bước nền tảng, tự kiểm chứng nguồn tin và số liệu, minh bạch khi sử dụng công cụ hỗ trợ.
+          </p>
+        </article>
+
+        <!-- 3.2 Kiến thức và kỹ năng quan trọng nhất -->
+        <article class="y2k-reveal rounded-2xl border border-y2kLavender bg-y2kWhite p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kIris mb-2">3.2 · KIẾN THỨC &amp; KỸ NĂNG QUAN TRỌNG NHẤT</div>
+          <h2 class="font-y2k-heading text-xl font-bold text-y2kDeep mb-3">
+            Nền tảng học thuật &amp; làm chủ công cụ số
+          </h2>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Quản lý dữ liệu có kỷ luật; đánh giá độ tin cậy nguồn khoa học đa tiêu chí (tác giả, NXB, phương pháp, trích dẫn, tính cập nhật); thiết kế prompt có cấu trúc theo khung C-A-R-E-S và tư duy phản biện trước đầu ra AI; điều phối làm việc nhóm minh bạch trên nền tảng đám mây; biên tập nội dung số kết hợp AI nhưng vẫn bảo toàn số liệu gốc và gắn nhãn minh bạch.
+          </p>
+        </article>
+      </div>
+
+      <!-- 3.3 Điểm tâm đắc nhất và thách thức gặp phải -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <article class="y2k-reveal rounded-2xl border border-y2kPeriwinkle bg-y2kPeach/25 p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kDeep mb-2">3.3A · ĐIỂM TÂM ĐẮC NHẤT</div>
+          <h3 class="font-y2k-heading text-lg font-bold text-y2kDeep mb-2">
+            Giữ vững tính xác thực &amp; chiều sâu học thuật
+          </h3>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Khả năng giữ vững tính xác thực và chiều sâu học thuật khi tích hợp AI vào các sản phẩm thực tế — như tự viết lại phần <em>Reflection</em> học thuật và khôi phục đầy đủ bảng <em>Evaluation Checklist</em> 9 tiêu chí trong dự án PFAS, hay đối chiếu kỹ prompt với bản thuyết trình gốc Forum 3 để tránh suy đoán thừa.
+          </p>
+        </article>
+
+        <article class="y2k-reveal rounded-2xl border border-y2kPeriwinkle bg-y2kLavender/25 p-6 shadow-y2kSoft">
+          <div class="text-xs font-y2k-code font-bold text-y2kDeep mb-2">3.3B · THÁCH THỨC GẶP PHẢI</div>
+          <h3 class="font-y2k-heading text-lg font-bold text-y2kDeep mb-2">
+            Kiểm soát độ chính xác, định dạng &amp; ranh giới đạo đức
+          </h3>
+          <p class="text-sm sm:text-base text-y2kMuted leading-relaxed">
+            Tránh để AI trả lời chung chung hoặc nhầm thuật ngữ chuyên ngành khi viết prompt (như nhầm <em>Dual Transparency</em> sang minh bạch mã nguồn), kiểm soát việc công cụ chuyển đổi định dạng làm mất bảng biểu hoặc giảm sắc thái chuyên sâu, duy trì nhịp tiến độ/định dạng file <code>.docx/.pdf</code> khi làm việc nhóm, và luôn tự đặt ranh giới rõ ràng giữa hỗ trợ hợp lý và gian lận học thuật.
+          </p>
+        </article>
+      </div>
+
+      <!-- Bảng tóm tắt đối chiếu nhanh 6 bài thực hành (từ PDF Tổng hợp ngoài bài tập) -->
+      <div class="y2k-reveal rounded-3xl border border-y2kLavender bg-y2kWhite p-6 sm:p-8 shadow-y2kSoft">
+        <div class="text-xs font-y2k-code font-bold text-y2kIris mb-1">
+          ĐỐI CHIẾU TỔNG HỢP · TỪ BÁO CÁO NGOÀI BÀI TẬP
+        </div>
+        <h2 class="font-y2k-heading text-2xl font-bold text-y2kDeep mb-4">
+          Bảng Tóm tắt Đối chiếu nhanh 6 Bài Thực hành
+        </h2>
+        <div class="overflow-x-auto rounded-xl border border-y2kLavender">
+          <table class="min-w-full text-xs sm:text-sm text-left border-collapse bg-y2kWhite y2k-table">
+            <thead class="bg-y2kDeep text-y2kWhite">
+              <tr>
+                <th class="p-3 border-b border-y2kPeriwinkle/30">Bài thực hành</th>
+                <th class="p-3 border-b border-y2kPeriwinkle/30">Trọng tâm mở rộng ngoài quy trình</th>
+                <th class="p-3 border-b border-y2kPeriwinkle/30">Giá trị tích lũy cho học tập / nghiên cứu</th>
+                <th class="p-3 border-b border-y2kPeriwinkle/30">Xem bài</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-y2kLavender/60">
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">1.4_BT1 (Windows)</td>
+                <td class="p-3">Tổ chức không gian lưu trữ và an toàn tệp tin</td>
+                <td class="p-3">Nền tảng kỷ luật quản lý dữ liệu cá nhân</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 1)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 1 →</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">2.4_BT2 (Nguồn học thuật)</td>
+                <td class="p-3">Thẩm định độ tin cậy đa nguồn &amp; khoảng trống nghiên cứu</td>
+                <td class="p-3">Nền tảng chọn lọc bằng chứng khoa học tin cậy</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 2)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 2 →</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">3.4_BT2 (Prompting)</td>
+                <td class="p-3">Kỹ thuật định hướng ngữ cảnh và mức độ tư duy</td>
+                <td class="p-3">Nâng chất lượng khai thác AI phục vụ học sâu</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 3)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 3 →</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">4.4_BT3 (Hợp tác nhóm)</td>
+                <td class="p-3">Quy tắc phối hợp, kiểm soát phiên bản &amp; xuất nộp tệp</td>
+                <td class="p-3">Tăng hiệu suất và tính minh bạch khi làm nhóm</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 4)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 4 →</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">5.4_BT2 (Sáng tạo AI)</td>
+                <td class="p-3">Phối hợp đa công cụ, bảo toàn số liệu &amp; gắn nhãn minh bạch</td>
+                <td class="p-3">Cân bằng sáng tạo đa phương tiện và độ chuẩn xác</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 5)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 5 →</button></td>
+              </tr>
+              <tr>
+                <td class="p-3 font-bold text-y2kDeep">6.4_BT4 (AI có trách nhiệm)</td>
+                <td class="p-3">Đối chiếu chính sách, ranh giới đạo đức &amp; nguyên tắc cá nhân</td>
+                <td class="p-3">Khung tự điều chỉnh hành vi học thuật bền vững</td>
+                <td class="p-3"><button type="button" onclick="navigateTo('projects', 6)" class="text-y2kIris font-bold hover:underline cursor-pointer">Bài 6 →</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Thông điệp tổng kết -->
+      <div class="y2k-reveal rounded-3xl border-2 border-y2kIris/60 bg-gradient-to-r from-y2kDeep to-y2kIris p-6 sm:p-8 text-y2kWhite shadow-y2kGlow">
+        <div class="text-xs font-y2k-code uppercase tracking-widest text-y2kPeach mb-2">
+          THÔNG ĐIỆP TỔNG KẾT
+        </div>
+        <blockquote class="font-y2k-accent italic text-2xl sm:text-3xl leading-snug">
+          “Công nghệ và AI mở rộng tốc độ và khả năng thể hiện, nhưng giá trị bền vững của một sản phẩm học tập hay nghiên cứu luôn nằm ở sự trung thực, khả năng kiểm chứng và tư duy độc lập của người thực hiện.”
+        </blockquote>
+        <div class="mt-4 text-xs font-y2k-code text-y2kLavender">
+          — Đỗ Gia Hân (26040552) · Nhập môn Công nghệ số
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Lightbox Modal for Evidence Images -->
+  <div
+    id="lightbox-modal"
+    class="fixed inset-0 z-50 hidden bg-y2kDeep/85 p-4 sm:p-6 flex items-center justify-center"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Xem ảnh minh chứng kích thước lớn"
+  >
+    <div class="relative max-w-5xl w-full bg-y2kWhite rounded-2xl border-2 border-y2kLavender shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="flex items-center justify-between gap-3 px-4 py-3 bg-y2kDeep text-y2kWhite border-b border-y2kPeriwinkle/30">
+        <span id="lightbox-caption" class="text-xs sm:text-sm font-y2k-code truncate">Minh chứng</span>
+        <div class="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            onclick="stepLightbox(-1)"
+            class="px-2.5 py-1 rounded-lg bg-y2kWhite/15 hover:bg-y2kIris text-xs font-y2k-code cursor-pointer"
+            title="Ảnh trước (←)"
+          >
+            ← Trước
+          </button>
+          <button
+            type="button"
+            onclick="stepLightbox(1)"
+            class="px-2.5 py-1 rounded-lg bg-y2kWhite/15 hover:bg-y2kIris text-xs font-y2k-code cursor-pointer"
+            title="Ảnh tiếp (→)"
+          >
+            Tiếp →
+          </button>
+          <button
+            type="button"
+            onclick="closeLightbox()"
+            class="px-2.5 py-1 rounded-lg bg-y2kPeach text-y2kDeep font-bold text-xs font-y2k-code hover:bg-y2kWhite cursor-pointer"
+            title="Đóng (Esc)"
+          >
+            ✕ Đóng
+          </button>
+        </div>
+      </div>
+      <div class="flex-1 overflow-auto bg-y2kInk/95 flex items-center justify-center p-3 sm:p-5">
+        <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[76vh] object-contain rounded-lg shadow-lg" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-y2kLavender bg-y2kPeach/30 py-6 px-4 sm:px-6 lg:px-8 mt-12 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs sm:text-sm text-y2kMuted">
+      <div>
+        <strong class="text-y2kDeep font-y2k-heading">Đỗ Gia Hân</strong> · MSSV: <span class="font-y2k-code">26040552</span> · Digital Portfolio (Nhập môn Công nghệ số)
+      </div>
+      <div class="flex flex-wrap items-center gap-4 font-y2k-code text-xs">
+        <a
+          href="https://lms.vnu.edu.vn/learn/lop-hoc/chi-tiet/2e957abb-32e8-44d8-8ed4-a3a3678cc49f"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-y2kIris hover:text-y2kDeep underline"
+        >
+          LMS VNU ↗
+        </a>
+        <a
+          href="https://drive.google.com/drive/folders/1b63tHhfHUuUP3e-tHx8iPE2r4dyjVzLn?usp=drive_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="text-y2kIris hover:text-y2kDeep underline"
+        >
+          Thư mục Google Drive ↗
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Data & Application Logic -->
+  <script src="js/lessons-data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

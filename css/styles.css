@@ -1,0 +1,235 @@
+/* =========================================================
+   Y2K EDITORIAL / CHIC PORTFOLIO STYLESHEET
+   Đỗ Gia Hân (26040552) — Nhập môn Công nghệ số
+   ========================================================= */
+
+:root {
+  --c-peach: #F2DFD7;
+  --c-white: #FEF9FF;
+  --c-lavender: #D4C1EC;
+  --c-periwinkle: #9F9FED;
+  --c-iris: #736CED;
+  --c-deep: #241B54;
+  --c-ink: #1D1836;
+  --c-muted: #4E476E;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+  background-color: var(--c-white);
+  color: var(--c-ink);
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.page-view {
+  width: 100%;
+  max-width: 100%;
+}
+
+.overflow-x-auto {
+  max-width: 100%;
+  -webkit-overflow-scrolling: touch;
+}
+
+.font-y2k-heading {
+  font-family: 'Chakra Petch', sans-serif;
+  letter-spacing: -0.015em;
+}
+
+.font-y2k-accent {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-y2k-code {
+  font-family: 'Space Mono', monospace;
+}
+
+/* Y2K Subtle Cyber-Grid & Chrome Sheen */
+.y2k-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(115, 108, 237, 0.075) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(159, 159, 237, 0.075) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.y2k-chrome-badge {
+  background: linear-gradient(120deg, #FEF9FF 0%, #D4C1EC 45%, #9F9FED 75%, #F2DFD7 100%);
+  border: 1px solid rgba(115, 108, 237, 0.38);
+}
+
+.y2k-glass {
+  background: rgba(254, 249, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* Scroll Reveal Animation */
+.y2k-reveal {
+  opacity: 0;
+  transform: translateY(20px) scale(0.985);
+  filter: blur(2px);
+  transition:
+    opacity 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+    transform 0.55s cubic-bezier(0.19, 1, 0.22, 1),
+    filter 0.55s cubic-bezier(0.19, 1, 0.22, 1);
+  will-change: opacity, transform, filter;
+}
+
+.y2k-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .y2k-reveal {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Project Cards */
+.y2k-project-card {
+  background: linear-gradient(165deg, #FEF9FF 0%, #FFFFFF 55%, rgba(242, 223, 215, 0.35) 100%);
+  border: 1.5px solid #D4C1EC;
+  transition:
+    transform 0.34s cubic-bezier(0.19, 1, 0.22, 1),
+    box-shadow 0.34s cubic-bezier(0.19, 1, 0.22, 1),
+    border-color 0.34s cubic-bezier(0.19, 1, 0.22, 1),
+    background 0.34s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.y2k-project-card:hover {
+  transform: translateY(-6px) scale(1.01);
+  border-color: #736CED;
+  background: linear-gradient(165deg, #FEF9FF 0%, rgba(212, 193, 236, 0.26) 60%, rgba(159, 159, 237, 0.2) 100%);
+  box-shadow: 0 20px 42px -12px rgba(115, 108, 237, 0.32), 0 0 0 2px rgba(159, 159, 237, 0.5);
+}
+
+.y2k-project-card .y2k-num-badge {
+  background-color: #D4C1EC;
+  color: #241B54;
+  transition: all 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.y2k-project-card:hover .y2k-num-badge {
+  background-color: #736CED;
+  color: #FEF9FF;
+  box-shadow: 0 0 16px rgba(115, 108, 237, 0.45);
+}
+
+.y2k-project-card .y2k-arrow {
+  transition: transform 0.3s cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.y2k-project-card:hover .y2k-arrow {
+  transform: translateX(5px);
+}
+
+/* Evidence Figure Cards */
+.evidence-figure {
+  border: 1.5px solid #D4C1EC;
+  border-radius: 1rem;
+  overflow: hidden;
+  background: #FEF9FF;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.evidence-figure:hover {
+  transform: translateY(-3px);
+  border-color: #736CED;
+  box-shadow: 0 14px 30px -10px rgba(115, 108, 237, 0.28);
+}
+
+.evidence-figure img {
+  cursor: zoom-in;
+  display: block;
+  width: 100%;
+  object-fit: cover;
+}
+
+/* Prompt Code Block */
+.prompt-box {
+  position: relative;
+  background: linear-gradient(135deg, #241B54 0%, #1D1836 100%);
+  color: #FEF9FF;
+  border: 1px solid rgba(159, 159, 237, 0.4);
+  border-radius: 0.9rem;
+  padding: 1rem 1.15rem;
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.prompt-box pre {
+  overflow-wrap: anywhere;
+}
+
+.copy-btn {
+  background: rgba(254, 249, 255, 0.14);
+  border: 1px solid rgba(212, 193, 236, 0.35);
+  color: #FEF9FF;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+
+.copy-btn:hover {
+  background: rgba(115, 108, 237, 0.65);
+}
+
+/* Tables inside lesson details */
+.y2k-table th {
+  font-family: 'Chakra Petch', sans-serif;
+  font-weight: 700;
+}
+
+.y2k-table tbody tr:hover {
+  background-color: rgba(212, 193, 236, 0.16);
+}
+
+/* Lightbox Modal */
+#lightbox-modal {
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FEF9FF;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #9F9FED;
+  border-radius: 9999px;
+  border: 2px solid #FEF9FF;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #736CED;
+}
+
+/* Print Styles */
+@media print {
+  header, footer, #lightbox-modal, .no-print {
+    display: none !important;
+  }
+  .page-view {
+    display: block !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
